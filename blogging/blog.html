@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beautiful Blogging Platform</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(135deg, #6c5ce7, #0984e3);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 20px auto;
+    }
+
+    .form-box, .contact, .ideas {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .form-box input, .form-box textarea,
+    .contact input, .contact textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .form-box button, .contact button {
+      background: linear-gradient(45deg, #6c5ce7, #00cec9);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 25px;
+      padding: 12px 20px;
+      transition: 0.3s;
+    }
+
+    .form-box button:hover, .contact button:hover {
+      transform: scale(1.05);
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .search-box {
+      margin-bottom: 20px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 25px;
+      border: 1px solid #ccc;
+      text-align: center;
+      font-size: 15px;
+    }
+
+    .post {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .post:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .post img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .post h2 {
+      margin: 0;
+      color: #2d3436;
+    }
+
+    .post p {
+      color: #636e72;
+      line-height: 1.5;
+    }
+
+    .date {
+      font-size: 12px;
+      color: gray;
+      margin-bottom: 10px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-start;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .like-btn {
+      background: #e84393;
+      color: white;
+    }
+
+    .like-btn:hover {
+      background: #ff6b81;
+    }
+
+    .delete-btn {
+      background: #d63031;
+      color: white;
+    }
+
+    .delete-btn:hover {
+      background: #ff7675;
+    }
+
+    /* Blog Ideas Section */
+    .ideas h2, .contact h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2d3436;
+    }
+
+    .idea-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .idea-card {
+      background: linear-gradient(135deg, #74b9ff, #a29bfe);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .idea-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .idea-card a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    /* Contact Section */
+    .feedback-list {
+      margin-top: 20px;
+    }
+
+    .feedback-item {
+      background: #f1f2f6;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Blogging Platform</h1>
+    <p>📸 Share your stories with style ✨</p>
+  </header>
+
+  <div class="container">
+    <!-- Blog Post Form -->
+    <div class="form-box">
+      <h2>Create a New Post</h2>
+      <input type="text" id="title" placeholder="Enter blog title">
+      <textarea id="content" rows="4" placeholder="Write your blog content..."></textarea>
+      <input type="text" id="image" placeholder="Enter image URL (optional)">
+      <button onclick="addPost()">✨ Publish</button>
+    </div>
+
+    <!-- Search -->
+    <div class="search-box">
+      <input type="text" id="search" placeholder="🔍 Search posts..." onkeyup="searchPosts()">
+    </div>
+
+    <!-- Blog Posts -->
+    <div id="posts"></div>
+
+    <!-- Blog Ideas Section -->
+    <div class="ideas">
+      <h2>💡 Get New Blog Ideas</h2>
+      <div class="idea-grid">
+        <div class="idea-card">
+          🌍 Explore trending topics  
+          <a href="https://trends.google.com" target="_blank">Google Trends</a>
+        </div>
+        <div class="idea-card">
+          📝 Read popular blogs  
+          <a href="https://medium.com" target="_blank">Medium</a>
+        </div>
+        <div class="idea-card">
+          💬 Find hot discussions  
+          <a href="https://www.reddit.com/r/Blogging/" target="_blank">Reddit Blogging</a>
+        </div>
+        <div class="idea-card">
+          📖 Blogging inspiration  
+          <a href="https://www.quora.com/topic/Blogging" target="_blank">Quora Blogging</a>
+        </div>
+        <div class="idea-card">
+          📊 Get keyword ideas  
+          <a href="https://answerthepublic.com/" target="_blank">Answer The Public</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact & Feedback Section -->
+    <div class="contact">
+      <h2>📬 Contact Support & Feedback</h2>
+      <input type="text" id="name" placeholder="Your Name">
+      <input type="email" id="email" placeholder="Your Email">
+      <textarea id="message" rows="4" placeholder="Write your feedback or message..."></textarea>
+      <button onclick="sendFeedback()">📨 Submit</button>
+
+      <div class="feedback-list" id="feedbackList"></div>
+    </div>
+  </div>
+
+  <script>
+    let posts = JSON.parse(localStorage.getItem("posts")) || [];
+    let feedbacks = JSON.parse(localStorage.getItem("feedbacks")) || [];
+
+    function renderPosts(postList = posts) {
+      let postContainer = document.getElementById("posts");
+      postContainer.innerHTML = "";
+
+      postList.forEach((post, index) => {
+        let postDiv = document.createElement("div");
+        postDiv.classList.add("post");
+
+        if (post.image) {
+          let img = document.createElement("img");
+          img.src = post.image;
+          img.alt = "Blog Image";
+          postDiv.appendChild(img);
+        }
+
+        let postTitle = document.createElement("h2");
+        postTitle.innerText = post.title;
+
+        let postContent = document.createElement("p");
+        postContent.innerText = post.content;
+
+        let date = document.createElement("div");
+        date.classList.add("date");
+        date.innerText = "Published on " + post.date;
+
+        let actions = document.createElement("div");
+        actions.classList.add("actions");
+
+        // Like Button
+        let likeBtn = document.createElement("button");
+        likeBtn.classList.add("btn", "like-btn");
+        likeBtn.innerText = `❤️ ${post.likes}`;
+        likeBtn.onclick = () => {
+          posts[index].likes++;
+          savePosts();
+          renderPosts();
+        };
+
+        // Delete Button
+        let deleteBtn = document.createElement("button");
+        deleteBtn.classList.add("btn", "delete-btn");
+        deleteBtn.innerText = "🗑 Delete";
+        deleteBtn.onclick = () => {
+          posts.splice(index, 1);
+          savePosts();
+          renderPosts();
+        };
+
+        actions.appendChild(likeBtn);
+        actions.appendChild(deleteBtn);
+
+        postDiv.appendChild(postTitle);
+        postDiv.appendChild(date);
+        postDiv.appendChild(postContent);
+        postDiv.appendChild(actions);
+
+        postContainer.prepend(postDiv);
+      });
+    }
+
+    function addPost() {
+      let title = document.getElementById("title").value.trim();
+      let content = document.getElementById("content").value.trim();
+      let image = document.getElementById("image").value.trim();
+
+      if (title === "" || content === "") {
+        alert("Please enter title and content!");
+        return;
+      }
+
+      let newPost = {
+        title: title,
+        content: content,
+        image: image || "https://picsum.photos/800/400?random=" + Math.floor(Math.random() * 1000),
+        date: new Date().toLocaleString(),
+        likes: 0
+      };
+
+      posts.push(newPost);
+      savePosts();
+      renderPosts();
+
+      document.getElementById("title").value = "";
+      document.getElementById("content").value = "";
+      document.getElementById("image").value = "";
+    }
+
+    function savePosts() {
+      localStorage.setItem("posts", JSON.stringify(posts));
+    }
+
+    function searchPosts() {
+      let query = document.getElementById("search").value.toLowerCase();
+      let filtered = posts.filter(
+        post => post.title.toLowerCase().includes(query) || post.content.toLowerCase().includes(query)
+      );
+      renderPosts(filtered);
+    }
+
+    // Feedback Functions
+    function sendFeedback() {
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let message = document.getElementById("message").value.trim();
+
+      if (name === "" || email === "" || message === "") {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      let feedback = { name, email, message, date: new Date().toLocaleString() };
+      feedbacks.push(feedback);
+      localStorage.setItem("feedbacks", JSON.stringify(feedbacks));
+
+      renderFeedbacks();
+
+      document.getElementById("name").value = "";
+      document.getElementById("email").value = "";
+      document.getElementById("message").value = "";
+    }
+
+    function renderFeedbacks() {
+      let feedbackList = document.getElementById("feedbackList");
+      feedbackList.innerHTML = "";
+
+      feedbacks.forEach(fb => {
+        let div = document.createElement("div");
+        div.classList.add("feedback-item");
+        div.innerHTML = `<strong>${fb.name}</strong> (${fb.email}) <br>
+                         <em>${fb.date}</em><br>
+                         ${fb.message}`;
+        feedbackList.prepend(div);
+      });
+    }
+
+    // Initial render
+    renderPosts();
+    renderFeedbacks();
+  </script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blogging Platform - Sign In / Sign Up</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url("https://images.unsplash.com/photo-1515378791036-0648a3ef77b2") no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0; 
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 0;
+    }
+
+    .container {
+      width: 420px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0px 6px 25px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo {
+      width: 80px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: #777;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #444;
+    }
+
+    input {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 95%;
+      padding: 12px;
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .toggle {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .toggle a {
+      color: #ff416c;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .success {
+      color: green;
+      margin-top: 10px;
+    }
+
+    .error {
+      color: red;
+      margin-top: 10px;
+    }
+
+    .banner {
+      margin-bottom: 15px;
+    }
+
+    .banner img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <div class="container">
+    <img src="https://cdn-icons-png.flaticon.com/512/685/685352.png" alt="Logo" class="logo">
+    <h1>MyBlog</h1>
+    <p class="tagline">✍️ Write. Share. Inspire.</p>
+
+    <div class="banner">
+      <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853" alt="Blog Banner">
+    </div>
+
+    <h2 id="form-title">Sign Up</h2>
+    
+    <!-- Sign Up Form -->
+    <div id="signup-form">
+      <input type="text" id="signup-username" placeholder="Enter Username">
+      <input type="email" id="signup-email" placeholder="Enter Email">
+      <input type="password" id="signup-password" placeholder="Enter Password">
+      <button onclick="signup()">Sign Up</button>
+    </div>
+
+    <!-- Sign In Form -->
+    <div id="signin-form" style="display:none;">
+      <input type="email" id="signin-email" placeholder="Enter Email">
+      <input type="password" id="signin-password" placeholder="Enter Password">
+      <button onclick="signin()">Sign In</button>
+    </div>
+
+    <p class="toggle">
+      <span id="toggle-text">Already have an account?</span> 
+      <a onclick="toggleForm()">Sign In</a>
+    </p>
+
+    <p id="message"></p>
+  </div>
+
+  <script>
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    function signup() {
+      let username = document.getElementById("signup-username").value.trim();
+      let email = document.getElementById("signup-email").value.trim();
+      let password = document.getElementById("signup-password").value.trim();
+      let message = document.getElementById("message");
+
+      if(username === "" || email === "" || password === "") {
+        message.innerHTML = "⚠️ Please fill all fields!";
+        message.className = "error";
+        return;
+      }
+
+      let existingUser = users.find(u => u.email === email);
+      if(existingUser) {
+        message.innerHTML = "⚠️ User already exists!";
+        message.className = "error";
+        return;
+      }
+
+      users.push({username, email, password});
+      localStorage.setItem("users", JSON.stringify(users));
+
+      message.innerHTML = "✅ Sign up successful! You can sign in now.";
+      message.className = "success";
+
+      document.getElementById("signup-username").value = "";
+      document.getElementById("signup-email").value = "";
+      document.getElementById("signup-password").value = "";
+    }
+
+    function signin() {
+      let email = document.getElementById("signin-email").value.trim();
+      let password = document.getElementById("signin-password").value.trim();
+      let message = document.getElementById("message");
+
+      let user = users.find(u => u.email === email && u.password === password);
+      if(user) {
+        message.innerHTML = "✅ Welcome " + user.username + "! Redirecting...";
+        message.className = "success";
+        setTimeout(() => {
+          window.location.href = "blog.html"; // your blog page
+        }, 1500);
+      } else {
+        message.innerHTML = "❌ Invalid email or password!";
+        message.className = "error";
+      }
+    }
+
+    function toggleForm() {
+      let signupForm = document.getElementById("signup-form");
+      let signinForm = document.getElementById("signin-form");
+      let formTitle = document.getElementById("form-title");
+      let toggleText = document.getElementById("toggle-text");
+
+      if(signupForm.style.display === "none") {
+        signupForm.style.display = "block";
+        signinForm.style.display = "none";
+        formTitle.innerText = "Sign Up";
+        toggleText.innerText = "Already have an account?";
+      } else {
+        signupForm.style.display = "none";
+        signinForm.style.display = "block";
+        formTitle.innerText = "Sign In";
+        toggleText.innerText = "Don't have an account?";
+      }
+
+      document.getElementById("message").innerHTML = "";
+    }
+  </script>
+  <script src="login.js"></script>
+</body>
+</html>
+
